@@ -4,7 +4,7 @@
  
 I build AI systems that know when they might be wrong: agent pipelines where a model does the reading, deterministic code makes the final call, and every result comes with the reason behind it.
  
-I graduated from Hamilton College in December 2026 with a double major in Computer Science and Mathematics, finished in three and a half years. I'm now based in the San Francisco Bay Area, looking for roles where engineering and product meet, building products people can actually use and trust.
+I graduated from Hamilton College in December 2026 with a double major in Computer Science and Mathematics, finished in three and a half years. I'm now based in the San Francisco.
  
 ### What I've built
  

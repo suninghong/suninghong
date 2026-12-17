@@ -14,7 +14,12 @@ I graduated from Hamilton College in December 2026 with a double major in Comput
   - Built a **citation check** that opens the web pages and PDFs an answer cites and looks for each number there, so "has a source" and "the source actually says this" are checked separately
   - Runs a self-hosted Qwen2.5-32B model with vLLM on Hamilton's GPU cluster; a Plan → Task → Check agent loop (with an optional Judge) rejects and retries decisions that aren't backed by evidence, with up to 16 checks running in parallel
   - Designed the evaluation: a 180-claim test set with known answers (**F1 0.98**, zero false alarms), plus error analysis that raised unsourced-statistic detection from **F1 0.65 to 0.81**
-- **AI for scientific research**: summer research on LLM agents for interpreting genetic variants, supported by a research grant
+- **AI for Scientific Research** (summer research, grant-funded, with a collaborator under faculty supervision): an LLM agent pipeline that classifies genetic variants under the ACMG/AMP clinical guidelines for hereditary hemorrhagic telangiectasia (HHT)
+  - Evaluated on both HHT genes, **ACVRL1 and ENG**, following the disease-specific rules of the ClinGen HHT expert panel (VCEP) rather than generic thresholds
+  - Designed a sequential **Plan → Task → Validation → Check** agent architecture with a 3-retry cap that halts and reports errors instead of building on bad results
+  - Mapped each evidence criterion to the right data source (gnomAD for population frequency, Ensembl VEP for loss-of-function, HPO for phenotype match) and **caught several wrong mappings**, such as cancer cell-line knockout data being used as functional evidence for a vascular disease
+  - Automated the step existing tools leave to humans: finding functional studies in PubMed, reading full-text PDFs and judging whether the experiments meet the expert panel's bar (PS3/BS3), with **every decision traceable to its source paper**
+  - Runs locally with Ollama on Hamilton's DGX Spark; wrote the paper's Related Work, reviewing rule-based classifiers, expert curation platforms and recent LLM systems
 - **Data Intern, Hamilton College Health Center** (2024–2026): working with real campus health data
  
 Outside of code, I work comfortably in both English and Mandarin.
@@ -44,11 +49,16 @@ A Chrome extension and multi-agent pipeline that flags unsourced, wrong or slant
 <td width="50%" valign="top">
  
 #### [AI Agents for Scientific Research](https://github.com/ashkankhilwatgar/AI-Agents-for-Scientific-Research)
-**LLMs for gene variant interpretation**
+**LLM agents for genetic variant classification**
  
-Summer research project: a framework for using LLM agents to help interpret genetic variants.
+An agent pipeline that applies the ClinGen HHT expert panel's rules to classify variants in ACVRL1 and ENG.
  
-`Python` `LLM agents`
+- **4-agent sequential pipeline** with validation and a retry cap
+- Automates **literature-based evidence** (PS3/BS3) that rule-based tools hand back to humans
+- Follows **gene-specific expert-panel thresholds**, not generic ACMG/AMP defaults
+- Every criterion decision is **auditable** back to its database or paper
+ 
+`Python` `LLM agents` `Ollama` `RAG` `gnomAD` `PubMed` `Ensembl VEP`
  
 </td>
 </tr>
@@ -62,13 +72,13 @@ Summer research project: a framework for using LLM agents to help interpret gene
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![R](https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Assembly](https://img.shields.io/badge/Assembly-6E4C13?style=flat-square)
  
 **AI / LLMs**
-![LLM agents](https://img.shields.io/badge/LLM_agents-0F1B3D?style=flat-square) ![vLLM](https://img.shields.io/badge/vLLM-30A2FF?style=flat-square) ![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black) ![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white) ![Qwen2.5](https://img.shields.io/badge/Qwen2.5-615CED?style=flat-square)
+![LLM agents](https://img.shields.io/badge/LLM_agents-0F1B3D?style=flat-square) ![RAG](https://img.shields.io/badge/RAG-0F1B3D?style=flat-square) ![vLLM](https://img.shields.io/badge/vLLM-30A2FF?style=flat-square) ![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black) ![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white) ![Qwen2.5](https://img.shields.io/badge/Qwen2.5-615CED?style=flat-square)
  
 **Backend & infrastructure**
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![REST APIs](https://img.shields.io/badge/REST_APIs-0F1B3D?style=flat-square) ![Chrome extensions](https://img.shields.io/badge/Chrome_extensions-4285F4?style=flat-square&logo=googlechrome&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white) ![Slurm HPC](https://img.shields.io/badge/Slurm_HPC-0F1B3D?style=flat-square) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
  
 **Data & analysis**
-![R Markdown](https://img.shields.io/badge/R_Markdown-2C3E50?style=flat-square&logo=rstudioide&logoColor=white) ![Statistical modeling](https://img.shields.io/badge/Statistical_modeling-0F1B3D?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white)
+![R Markdown](https://img.shields.io/badge/R_Markdown-2C3E50?style=flat-square&logo=rstudioide&logoColor=white) ![Statistical modeling](https://img.shields.io/badge/Statistical_modeling-0F1B3D?style=flat-square) ![Genomic databases](https://img.shields.io/badge/Genomic_databases-0F1B3D?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white)
  
 ---
  
